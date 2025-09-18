@@ -1,0 +1,23 @@
+mutation InsertCommunicationBoard($data: CommunicationBoard_Data!) @auth(level: USER) {
+  communicationBoard_insert(data: $data)
+}
+
+query ListCommunicationBoards @auth(level: USER) {
+  communicationBoards {
+    id
+    name
+    description
+  }
+}
+
+mutation UpdateCategory($id: UUID!, $data: Category_Data!) @auth(level: USER) {
+  category_update(id: $id, data: $data)
+}
+
+query GetBoardItemsByCategory($categoryId: UUID!) @auth(level: USER) {
+  boardItems(where: {categoryId: {eq: $categoryId}}) {
+    id
+    text
+    imageUrl
+  }
+}
